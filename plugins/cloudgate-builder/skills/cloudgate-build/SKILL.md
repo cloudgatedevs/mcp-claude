@@ -19,8 +19,8 @@ Endpoint = Action = Workflow API; Action Logs = request logs (not definitions).
 - Auth header on every call: `Authorization: Bearer {token}` (signed with
   Agent:McpTokenSigningKey; tokens are per-job/4h by default — use a longer-lived
   dev/service token for a standing Claude connection).
-- Tools surface as `mcp__cloudgate__*` (workflow) and `mcp__cloudgate-data__*` (data tables)
-  once connected. SQLite database tools are on **both** `/mcp/workflow` and `/mcp/data`.
+- Tools surface as `mcp__cloudgate__*` (workflow) and `mcp__cloudgate-data__*` (SQLite
+  databases) once connected. SQLite database tools are on **both** `/mcp/workflow` and `/mcp/data`.
 
 ## Mandatory rules (from the primer — do not skip)
 - ALWAYS use live MCP tools for workflow work; NEVER guess graph JSON.
@@ -62,9 +62,6 @@ Cloudgate stores project databases as SQLite files. Workflow **Database nodes** 
 
 **Shortcut:** `import_platform_template(project_id, "database_crud.json", dry_run)` clones a
 full CRUD API with database + nodes already wired.
-
-**Data Tables** (tenant UI at /home/data-tables) are a different feature — use the
-`cloudgate-data` MCP server (`list_data_tables`, `query_data_table`, etc.).
 
 ## Domain references (load lazily, only when needed)
 get_database_model, get_selector_model, get_metrics_model, get_documentation_model,
