@@ -1,11 +1,18 @@
 {
   "name": "cloudgate-builder",
-  "version": "2.1.0",
-  "description": "Build and manage Cloudgate workflow-APIs from Claude. Connects to the Cloudgate MCP (api.cloudgate.dev) over OAuth — workflow and data servers — and adds the cloudgate-build skill.",
+  "version": "2.1.1",
+  "description": "Build and manage Cloudgate workflow APIs using native streamable HTTP and OAuth, with the cloudgate-build skill.",
   "author": {
     "name": "Cloudgate Dev LLC",
     "email": "dev@cloudgate.dev"
   },
   "homepage": "https://cloudgate.dev",
-  "keywords": ["cloudgate", "mcp", "workflow", "api-builder", "low-code", "integration"]
+  "keywords": [
+    "cloudgate",
+    "mcp",
+    "workflow",
+    "api-builder",
+    "low-code",
+    "integration"
+  ]
 }

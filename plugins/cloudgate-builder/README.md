@@ -42,6 +42,13 @@ No local runtime or Node.js is required — the connection is a hosted remote MC
 - To sign out or switch accounts, ask Claude to *"log out of Cloudgate"* (or use the
   `logout` / `reauthenticate` tools), then run any Cloudgate command to sign in again.
 
+## Connection troubleshooting
+
+This plugin already uses native HTTP and does not run `mcp-remote`. Keep that transport
+when updating. The production issuer and protected-resource authorization server must
+both be exactly `https://api.cloudgate.dev/`. After a plugin update, start a new
+conversation and complete native OAuth sign-in if requested.
+
 ## Support
 
 - Website: [cloudgate.dev](https://cloudgate.dev)
