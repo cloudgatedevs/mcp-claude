@@ -3,7 +3,10 @@
 This repository packages the **Cloudgate Builder** plugin for the Claude plugin directory.
 
 It connects Claude to Cloudgate (`api.cloudgate.dev`) as a hosted remote MCP connector over
-OAuth, and adds the `cloudgate-build` skill for building and managing Cloudgate workflow-APIs.
+OAuth at `https://api.cloudgate.dev/mcp`, and adds the `cloudgate-build` skill for
+workflows, apps, data, support, payments, and tenant administration. Feature operations
+are discovered on demand and retain the signed-in user's existing permissions. See the
+[plugin guide](plugins/cloudgate-builder/README.md) for updating from workflow-only access.
 
 ## Contents
 
