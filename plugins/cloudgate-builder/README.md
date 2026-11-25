@@ -24,6 +24,15 @@ The platform catalog requires the corresponding backend release as well as this
 plugin update. If a failed write reports `mayHaveApplied=true`, inspect its state
 before retrying. File transfers are bounded at 16 MiB; native limits may be lower.
 
+## Database and identity coverage
+
+The catalog includes key selector creation and restoration, native identity settings,
+email configuration, users/roles, and tenant administration. Omitted identity and secret
+selector credentials preserve saved values; explicit empty strings clear them.
+Database creation supports SQLite, managed SQL Server, and PostgreSQL/MySQL/SQL Server
+connection records. SQL uses the selected provider's dialect; MongoDB is unsupported.
+Remote connection creation does not provision remote database infrastructure.
+
 ## Updating from workflow-only access
 
 Refresh the marketplace, update the plugin, and start a new conversation so the client
@@ -39,7 +48,7 @@ stay the same.
   endpoints (actions/workflows).
 - **Workflow graphs** — inspect and edit workflow node graphs: HTTP request nodes, Python
   function nodes, database nodes, decisions, and more.
-- **Databases** — create SQLite databases, inspect schemas, create tables, and run SQL.
+- **Databases** — create SQLite and managed SQL Server databases, register PostgreSQL/MySQL/SQL Server connections, inspect schemas, create tables, and run provider-native SQL.
 - **Templates & cookbook** — start from official platform templates and workflow recipes.
 - **Operations** — metrics, action/HTTP logs, schedules, selectors, API keys, and security
   (IP rules, origin validation) — all from chat.
