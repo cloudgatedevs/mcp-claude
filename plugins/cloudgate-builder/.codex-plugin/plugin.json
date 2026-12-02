@@ -1,6 +1,6 @@
 {
   "name": "cloudgate-builder",
-  "version": "2.3.4",
+  "version": "2.3.5",
   "description": "Cloudgate tools for apps, workflows, data, support, payments and tenant administration over HTTP and OAuth.",
   "author": {
     "name": "Cloudgate Dev LLC",
@@ -26,7 +26,12 @@
     "category": "Developer Tools",
     "websiteURL": "https://cloudgate.dev",
     "logo": "./assets/cloudgate-logo.png",
-    "composerIcon": "./assets/cloudgate-logo.png"
+    "composerIcon": "./assets/cloudgate-logo.png",
+    "defaultPrompt": [
+      "Build a secure API",
+      "Build an app",
+      "Fix a problem"
+    ]
   },
   "skills": "./skills/"
 }
