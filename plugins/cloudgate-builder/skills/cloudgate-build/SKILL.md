@@ -14,8 +14,7 @@ served at /prod|sbx/{projectPath}/{route}. Terminology: Project = Controller;
 Endpoint = Action = Workflow API; Action Logs = request logs (not definitions).
 
 ## Connection
-- MCP endpoint: the scoped route is best — `…/mcp/workflow` for build/edit work,
-  `…/mcp/data` for databases, `…/mcp/codegen` for read-only node scripting.
+- MCP endpoint: `https://api.cloudgate.dev/mcp` (streamable HTTP).
 - Auth header on every call: `Authorization: Bearer {token}` (signed with
   Agent:McpTokenSigningKey; tokens are per-job/4h by default — use a longer-lived
   dev/service token for a standing Claude connection).
