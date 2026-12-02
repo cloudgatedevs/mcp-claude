@@ -1,6 +1,6 @@
 {
   "name": "cloudgate-builder",
-  "version": "2.3.1",
+  "version": "2.3.2",
   "description": "Cloudgate tools for apps, workflows, data, support, payments and tenant administration over HTTP and OAuth.",
   "author": {
     "name": "Cloudgate Dev LLC",
