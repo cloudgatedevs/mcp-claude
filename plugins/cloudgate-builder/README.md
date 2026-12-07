@@ -138,3 +138,7 @@ conversation and complete native OAuth sign-in if requested.
 - Contact: dev@cloudgate.dev
 
 © Cloudgate Dev LLC
+
+Product starters now distinguish Business Workspace, Business App, Customer App and Website.
+The two business starters share the business SDK. SSO integration examples and complete
+App Store products are presented separately; availability comes from the live catalog.
