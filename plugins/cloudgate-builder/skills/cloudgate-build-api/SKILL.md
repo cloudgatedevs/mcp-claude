@@ -1,6 +1,6 @@
 ---
 name: cloudgate-build-api
-description: Create or modify Cloudgate controllers, API actions and workflow graphs, including database and external-service integrations. Use for backend APIs, not frontend-only design or documentation-only requests.
+description: Build or update Cloudgate controllers, API Actions, workflow graphs, database and external-service integrations. Use for tenant API MCP servers, publishing tools, managing collections and connecting AI clients to workflows.
 ---
 
 # Building APIs
@@ -8,6 +8,28 @@ description: Create or modify Cloudgate controllers, API actions and workflow gr
 Read [platform operations](../cloudgate-build/references/platform-operations.md).
 Cloudgate's user-facing terms are **Controller** and **Action**; tools retain names
 such as `project_id`, `endpoint_id`, `list_projects` and `list_endpoints`.
+
+## Give an AI client access through tenant API MCP
+
+Keep the Builder OAuth connection for administration. Call
+`list_cookbook_recipes(search="mcp")` and `get_cookbook_recipe(recipe_id="tenant-api-mcp")`.
+This guide needs no template, clone or workflow edit.
+
+1. Call `discover_cloudgate_tools(feature="tenant_api_mcp")`. For each available operation,
+   read `get_cloudgate_tool_schema` before `execute_cloudgate_tool`. Start with
+   `tenant_api_mcp.get` and `tenant_api_mcp.action_details` in the requested environment.
+2. Review the Action revision, authentication, visibility, effect, input mappings and
+   allowed response fields. Preserve workflow access checks. Use `tenant_api_mcp.publish`
+   for an individual tool, `tenant_api_mcp.save_settings` for server settings or cookbook,
+   and `tenant_api_mcp.save_collection` for a named toolset.
+3. Stay within the user's scope for writes, publication and production access. Saving or
+   removing a shared collection affects **both** environments. It never releases a workflow.
+   Check affected connections before `tenant_api_mcp.remove`, `tenant_api_mcp.remove_collection`
+   or `tenant_api_mcp.revoke`. Preview writes with `dry_run=true`, apply authorized changes
+   with `dry_run=false`, then re-read the catalog.
+4. Hand the AI client the returned tenant URL for the requested toolset and environment.
+   Check for paused tools. The client uses the workflow's credentials or tenant IdP sign-in
+   when required. Keep Builder tokens and caller secrets out of chat and cookbook text.
 
 ## Resolve the contract and existing resources
 

@@ -23,7 +23,7 @@ those needed for the task; there is no need to read the entire skill library.
 | Objective | Skill |
 | --- | --- |
 | Building Apps | [cloudgate-build-app](../cloudgate-build-app/SKILL.md) |
-| Building APIs | [cloudgate-build-api](../cloudgate-build-api/SKILL.md) |
+| Building APIs and sharing Actions through tenant API MCP | [cloudgate-build-api](../cloudgate-build-api/SKILL.md) |
 | Setting Up App SSO | [cloudgate-setup-sso](../cloudgate-setup-sso/SKILL.md) |
 | Building Agents | [cloudgate-build-agents](../cloudgate-build-agents/SKILL.md) |
 | Security | [cloudgate-security](../cloudgate-security/SKILL.md) |
@@ -171,7 +171,9 @@ only for an explicit request and with the required Masked Endpoints permission.
    it does not open an external browser for Codex or Claude.
 
 ## Prefer a template when one fits
-- list_cookbook_recipes → get_cookbook_recipe → clone_workflow_from_endpoint
+- To give an AI client a tenant MCP URL, follow [Building APIs](../cloudgate-build-api/SKILL.md)
+  and `get_cookbook_recipe(recipe_id="tenant-api-mcp")`. This recipe has no template.
+- For workflow templates, list_cookbook_recipes → get_cookbook_recipe → clone_workflow_from_endpoint
   (dry_run first). Skip get_workflow_summary when templateEndpointId is returned.
 - Platform templates: list_platform_templates → get_platform_template → import_platform_template.
 
